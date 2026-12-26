@@ -1,22 +1,15 @@
-class Solution {
-    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        Collections.sort(bulbs);
-        HashMap<Integer, Integer> hm = new HashMap<>();
+class Solution { public java.util.List<Integer> toggleLightBulbs(java.util.List<Integer> bulbs) { 
+
+    boolean on[] = new boolean[101];
+    for(int b:bulbs)
+        on[b] = !on[b];
+
         ArrayList<Integer> arr = new ArrayList<>();
-        for(int i=0;i<bulbs.size();i++){
-            int bulb = bulbs.get(i);
-            hm.put(bulb, hm.getOrDefault(bulb, 0)+1);
-        }
-
-       for (Map.Entry<Integer, Integer> entry : hm.entrySet()) {
-            if (entry.getValue() % 2 != 0) {
-        arr.add(entry.getKey());
-    }
-}
-
-
-            
-        Collections.sort(arr);
+        for(int i = 1;i<=100;i++)
+            if(on[i]) arr.add(i);
+    
         return arr;
     }
-}
+
+    
+    } 
