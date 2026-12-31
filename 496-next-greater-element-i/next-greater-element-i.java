@@ -1,21 +1,21 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-        Map<Integer, Integer> nextGreater = new HashMap<>();
-        Deque<Integer> st = new ArrayDeque<>(); // preferred over legacy Stack
-
-        for (int i = nums2.length - 1; i >= 0; i--) {
-            int curr = nums2[i];
-            while (!st.isEmpty() && st.peek() <= curr) {
-                st.pop();
+        int result[] = new int[nums1.length];
+        for(int i=0;i<nums1.length;i++){
+           /*  int t[]= nums1[i]; */
+            int ng = -1;
+            int j = 0;
+            while(j<nums2.length && nums2[j] != nums1[i]){
+                j++;
             }
-            nextGreater.put(curr, st.isEmpty() ? -1 : st.peek());
-            st.push(curr);
+            for(int k=j+1;k<nums2.length;k  ++){
+                if(nums2[k] > nums1[i]){
+                    ng = nums2[k];
+                    break;
+                }
+            }
+            result[i] = ng;
         }
-
-        int[] ans = new int[nums1.length];
-        for (int i = 0; i < nums1.length; i++) {
-            ans[i] = nextGreater.get(nums1[i]);
-        }
-        return ans;
+        return result;
     }
 }
